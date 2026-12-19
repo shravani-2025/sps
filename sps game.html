@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 360px;
+    }
+
+    h1 {
+      margin: 0 0 15px 0;
+      font-size: 24px;
+      color: #1e293b;
+    }
+
+    .score {
+      display: flex;
+      justify-content: space-around;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    /* निवडलेले आयकॉन दाखवणारा भाग */
+    .arena {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .pick-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      width: 110px;
+      padding: 12px 5px;
+    }
+
+    .pick-icon {
+      font-size: 46px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .pick-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #475569;
+    }
+
+    .vs {
+      font-weight: bold;
+      font-size: 18px;
+      color: #64748b;
+    }
+
+    .result {
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .buttons button {
+      padding: 10px 14px;
+      margin: 4px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .buttons button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .reset-btn {
+      background-color: #64748b;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background-color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Rock Paper Scissors</h1>
+
+    <div class="score">
+      <div>You: <span id="youScore">0</span></div>
+      <div>Computer: <span id="compScore">0</span></div>
+    </div>
+
+    <!-- इथे निवडलेले आयकॉन समोरासमोर दिसतील -->
+    <div class="arena">
+      <div class="pick-card">
+        <span class="pick-icon" id="youIcon">❓</span>
+        <span class="pick-label" id="youName">You</span>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="pick-card">
+        <span class="pick-icon" id="compIcon">❓</span>
+        <span class="pick-label" id="compName">Computer</span>
+      </div>
+    </div>
+
+    <div class="result" id="resultText">खालीलपैकी एक निवडा!</div>
+
+    <div class="buttons">
+      <button onclick="play('Rock')">🪨 Rock</button>
+      <button onclick="play('Paper')">📄 Paper</button>
+      <button onclick="play('Scissors')">✂️ Scissors</button>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">Reset</button>
+  </div>
+
+  <script>
+    let youScore = 0;
+    let compScore = 0;
+    let turn = 0;
+
+    function getIcon(choice) {
+      if (choice === "Rock") return "🪨";
+      if (choice === "Paper") return "📄";
+      return "✂️";
+    }
+
+    function play(youChoice) {
+      let compChoice = "Rock";
+      if (turn === 1) {
+        compChoice = "Paper";
+      } else if (turn === 2) {
+        compChoice = "Scissors";
+      }
+
+      turn = turn + 1;
+      if (turn > 2) {
+        turn = 0;
+      }
+
+      // निवडलेले आयकॉन आणि नाव स्क्रीनवर दाखवणे
+      document.getElementById("youIcon").innerText = getIcon(youChoice);
+      document.getElementById("youName").innerText = youChoice;
+
+      document.getElementById("compIcon").innerText = getIcon(compChoice);
+      document.getElementById("compName").innerText = compChoice;
+
+      let resultBox = document.getElementById("resultText");
+
+      if (youChoice === compChoice) {
+        resultBox.innerText = "Draw! बरोबरी झाली.";
+        resultBox.style.backgroundColor = "#fef3c7";
+        resultBox.style.color = "#92400e";
+      } else if (
+        (youChoice === "Rock" && compChoice === "Scissors") ||
+        (youChoice === "Paper" && compChoice === "Rock") ||
+        (youChoice === "Scissors" && compChoice === "Paper")
+      ) {
+        youScore = youScore + 1;
+        resultBox.innerText = "🎉 You Win!";
+        resultBox.style.backgroundColor = "#dcfce7";
+        resultBox.style.color = "#166534";
+      } else {
+        compScore = compScore + 1;
+        resultBox.innerText = "😢 Computer Wins!";
+        resultBox.style.backgroundColor = "#fee2e2";
+        resultBox.style.color = "#991b1b";
+      }
+
+      document.getElementById("youScore").innerText = youScore;
+      document.getElementById("compScore").innerText = compScore;
+    }
+
+    function resetGame() {
+      youScore = 0;
+      compScore = 0;
+      turn = 0;
+
+      document.getElementById("youScore").innerText = 0;
+      document.getElementById("compScore").innerText = 0;
+
+      document.getElementById("youIcon").innerText = "❓";
+      document.getElementById("youName").innerText = "You";
+      document.getElementById("compIcon").innerText = "❓";
+      document.getElementById("compName").innerText = "Computer";
+
+      let resultBox = document.getElementById("resultText");
+      resultBox.innerText = "खालीलपैकी एक निवडा!";
+      resultBox.style.backgroundColor = "#e2e8f0";
+      resultBox.style.color = "#1e293b";
+    }
+  </script>
+</body>
+</html>
